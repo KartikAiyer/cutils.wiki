@@ -4,5 +4,5 @@ Welcome to the cutils wiki! Here you will find instructions on how to use the ut
 * [Stringify your enum](https://github.com/KartikAiyer/cutils/wiki/Stringify-your-enums) - A fun debug utilitiy.
 * [Linked List](https://github.com/KartikAiyer/cutils/wiki/klist)
 * [Block Pools](https://github.com/KartikAiyer/cutils/wiki/Block-Pools) - fixed sized allocators.
-* [Dispatch Queues](https://github.com/KartikAiyer/cutils/wiki/Dispatch-Queues) - queue your functoin pointers
+* [Dispatch Queues](https://github.com/KartikAiyer/cutils/wiki/Dispatch-Queues) - queue your function pointers
 * [Async IO](https://github.com/KartikAiyer/cutils/wiki/Async-IO) - abstraction for asynchronous I/O.
