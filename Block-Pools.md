@@ -16,13 +16,13 @@ The macros create a type that encapsulate the clients specific space requirement
 Assume you want to create a pool from which you can allocate upto 8 `persont_t` objects with each object being aligned on a 64 byte boundary.
 
 ### Declaring the storage type
-In namespace scope you can do the following
+In global scope you can do the following
 ```
 POOL_STORE_DECL(someMacroIdentifier, 8, sizeof(person_t), 64);
 ```
 
 ### Define the type
-Again in namespace scope
+Again in global scope
 ```
 POOL_STORE_DEF(someMacroIdentifier);
 ```
