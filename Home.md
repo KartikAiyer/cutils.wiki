@@ -5,4 +5,5 @@ Welcome to the cutils wiki! Here you will find instructions on how to use the ut
 * [Linked List](https://github.com/KartikAiyer/cutils/wiki/klist)
 * [Block Pools](https://github.com/KartikAiyer/cutils/wiki/Block-Pools) - fixed sized allocators.
 * [Dispatch Queues](https://github.com/KartikAiyer/cutils/wiki/Dispatch-Queues) - queue your function pointers
+* [Notifier](https://github.com/KartikAiyer/cutils/wiki/Notifier) - a type of pub/sub abstraction.
 * [Async IO](https://github.com/KartikAiyer/cutils/wiki/Async-IO) - abstraction for asynchronous I/O.
