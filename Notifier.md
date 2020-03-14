@@ -2,10 +2,10 @@
 
 One way to think of this is to imagine an array indexed by the message id and each value of the array is a linked list of callbacks (in fact this is how it is implemented).
 
-## Usage Example
-As in the other cases, the storage for notifier is provided by the client and helper macros are provided to assist the application writer in creating these storage objects statically. 
+Note that this uses a mutex to synchronize entries into the callback table. As in the other cases, the storage for notifier is provided by the client and helper macros are provided to assist the application writer in creating these storage objects statically. 
 
-### Implementer requirements
+## Usage Example
+
 Assume you have some messages coming over some interface. You have __4__ different message types and you don't want to write all the handling for each message received in one file. Instead you would like each of the modules that are interested in a specific message to be able to register a callback which is called when the message arrives. This way context data does not have to be shared all over the place and unnecessary public functions don't have to be created. You also want to allow the registration of upto __60__ callbacks (given that we use static allocation, you will have to think about maximums that can be tuned as a compile time option). 
 
 Here is a sample message definition
@@ -36,8 +36,9 @@ typedef void message_callback_f(message_t* message, void* private_data);
 ```
 ie. the client will provide a function pointer and an optional pointer to some pre-allocated context. The notifier implementer will have to remember those items until the notification is deleted by the client. 
 
+### Implementer requirements
 #### Registration Blocks
-Enter `notifier_block_t`. The notifier will create a pool which will hold the information needed to represent a single callback registration. `notifier_block_t` is the base representation of this registration data. The implementation will have to define a data structure that inherits (c-style) from `notifier_block_t` and when creating notifier use the derived data structure as the notification block. In this derived `notifier_block_t` the implementer can store details of its specific callback.
+The notifier will create a pool which will hold the information needed to represent a single callback registration. `notifier_block_t` is the base representation of this registration data. The implementation will have to define a data structure that inherits (c-style) from `notifier_block_t` and when creating notifier use the derived data structure as the notification block. In this derived `notifier_block_t` the implementer can store details of its specific callback.
 
 ```
 typedef struct {
@@ -47,12 +48,12 @@ typedef struct {
 }implementer_notifier_block_t;
 ```
 #### Notification delegate callback
-Notifier merely handles the boilerplate of registering and calling callbacks. It does not try to make any assumptions of the data that is being posted through the callbacks or the signature of the callback itself. Instead it expects the implementer of a notifier to implement the following callback and invoke the client callbacks from within that callback. The callback is called whenever `notifier_post_notification()` is called.
+Notifier merely handles the boilerplate of registering and calling callbacks. It does not try to make any assumptions about the data that is being posted through the callbacks or the signature of the callback itself. Instead it expects the implementer of a notifier to implement the following callback and invoke the client callbacks from within that callback. The callback is called whenever `notifier_post_notification()` is called.
 ```
 typedef void (*notifier_f) (notifier_block_t * block, uint32_t category, void *notification_data);
 ```
 
-In the context of our example this could like
+In the context of our example this could look like
 ```
 //Category refers to the uint32_t message id. ie it would be message_type_e. This is the message_id that was posted
 //to the notifier. 
